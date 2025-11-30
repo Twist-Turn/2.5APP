@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}Climate Impact & Anomaly Detector{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-4">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold">Climate Inputs</div>
+      <div class="card-body">
+        <form method="post">
+          <div class="mb-3">
+            <label class="form-label">Region</label>
+            <select name="region" class="form-select">
+              {% for r in regions %}
+                <option value="{{ r }}">{{ r }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Main crop</label>
+            <select name="crop" class="form-select">
+              {% for c in crops %}
+                <option value="{{ c }}">{{ c }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Scenario</label>
+            <select name="scenario" class="form-select">
+              {% for val, label in scenarios %}
+                <option value="{{ val }}">{{ label }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Local extreme event observations (optional)</label>
+            <textarea
+              name="user_event"
+              rows="5"
+              class="form-control"
+              placeholder="e.g., 'Severe heatwave last week', 'Flash flood in low-lying area', 'Dust storm damaged leaves'"
+            ></textarea>
+          </div>
+          <div class="d-grid">
+            <button class="btn btn-primary" type="submit">
+              Run Climate Anomaly Analysis
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card shadow-sm mb-3">
+      <div class="card-header fw-bold">Feature 5 – Climate Impact & Anomaly Detector</div>
+      <div class="card-body">
+        <p>
+          This feature fuses synthetic weather, NDVI/EVI, soil/terrain, climate indices, extreme event records,
+          FAO-style bulletins and your local observations to detect climate anomalies and assess crop impact.
+        </p>
+        <ul>
+          <li>Detects drought / flood / heatwave anomalies via a trained anomaly model.</li>
+          <li>Computes localized climate risk scores and expected yield impacts.</li>
+          <li>Shows SPI/SPEI temporal trends and climate anomaly probabilities.</li>
+          <li>Explores adaptive strategies via an RL-style strategy simulator.</li>
+          <li>Links bulletins and user observations into the assessment pipeline.</li>
+        </ul>
+        <p class="text-muted mb-0">
+          In your production system, swap the synthetic parts for real EO & climate data,
+          and replace the anomaly core with a multimodal transformer + TFT/Informer + Bayesian ensemble.
+        </p>
+      </div>
+    </div>
+
+    <div class="card shadow-sm">
+      <div class="card-header fw-bold">Architecture Overview</div>
+      <div class="card-body small">
+        <div class="row">
+          <div class="col-md-6">
+            <h6>Data & Signals</h6>
+            <ul>
+              <li>Historical & real-time weather (Open-Meteo shape).</li>
+              <li>NDVI/EVI (Sentinel-2 / MODIS-like time series).</li>
+              <li>Soil & terrain (Copernicus-style indices).</li>
+              <li>NewsAPI / FAO bulletins (text stream).</li>
+              <li>EuroCropsML-style crop pattern metadata.</li>
+              <li>SPI / SPEI climate indices.</li>
+              <li>Extreme events (fire, flood, heatwave) inspired by NASA FIRMS & flood datasets.</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <h6>Model Stack</h6>
+            <ul>
+              <li>Gaussian anomaly model stub (trainable) – replace with multimodal transformer + TFT/Informer.</li>
+              <li>Temporal anomaly forecast stub (TFT / Informer-ready).</li>
+              <li>Bayesian ensemble hook via uncertainty-aware thresholds.</li>
+              <li>Impact mapper translating anomalies to yield & risk scores.</li>
+              <li>RL strategy simulator (ConnectX/MuZero-ready API).</li>
+              <li>Matplotlib climate risk dashboard image generator.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
